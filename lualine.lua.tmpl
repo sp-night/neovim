@@ -1,0 +1,38 @@
+---
+spn:
+  version: "1.4.0"
+  matrix: [flavor]
+  filename: "lua/lualine/themes/sp_night_{{ .Flavor }}.lua"
+---
+-- SP Night — {{ .FlavorLabel }}, for lualine.nvim
+--
+-- Generated from the SP Night palette — do not edit by hand.
+-- {{ .Repo }}
+--
+-- lualine's "auto" theme finds this file by the name of the colorscheme.
+
+local panel, deep = "{{ .R.ui.panel }}", "{{ .R.ui.bg_deep }}"
+local fg, dim, muted = "{{ .R.ui.fg }}", "{{ .R.ui.fg_dim }}", "{{ .R.ui.fg_muted }}"
+
+-- The mode changes hue, not brightness, so it is legible at the edge of vision.
+local function mode(colour)
+  return {
+    a = { fg = "{{ .R.ui.on_accent }}", bg = colour, gui = "bold" },
+    b = { fg = fg, bg = panel },
+    c = { fg = dim, bg = panel },
+  }
+end
+
+return {
+  normal = mode("{{ .R.ui.cursor }}"),
+  insert = mode("{{ .R.diagnostic.ok }}"),
+  visual = mode("{{ .R.ui.accent_alt }}"),
+  replace = mode("{{ .R.diagnostic.error }}"),
+  command = mode("{{ .R.ui.match }}"),
+  terminal = mode("{{ .R.diagnostic.ok }}"),
+  inactive = {
+    a = { fg = muted, bg = deep },
+    b = { fg = muted, bg = deep },
+    c = { fg = muted, bg = deep },
+  },
+}
