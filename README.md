@@ -104,13 +104,14 @@ default. The single file does not include that part.
 |---|---|---|
 | `Normal` / `NormalFloat` | `ui.bg` / `ui.float` | the buffer is *laje*, and anything floating drops into the *vão* |
 | `CursorLine` / `Visual` | `ui.line` / `ui.selection` | concrete under the line, *vidro* under the selection |
-| `Search` / `CurSearch` | `ui.match` / `ui.accent` | every hit in *táxi*, the one you are on in *sódio* |
+| `Search` / `CurSearch` | `ui.match` on `ui.match_bg` / `ui.accent` | every hit in *táxi*, the one you are on in *sódio* |
 | `LineNr` / `CursorLineNr` | `ui.fg_muted` / `ui.fg` | the gutter recedes, the line you are on does not |
 | `@keyword` / `@function` / `@type` / `@string` | `syntax.*` | the same accents every SP Night port gives these |
 | `@lsp.type.*` | `syntax.*` | the server only repaints what treesitter could not know |
 | `DiagnosticUnderline*` | `diagnostic.*` | undercurled, so the code under an error keeps its colours |
 | `LspInlayHint` / `BlinkCmpGhostText` | `ui.fg_muted` | what you did not type stays quieter than what you did |
-| `DiffAdd` / `DiffChange` / `DiffDelete` | `git.added` / `git.modified` / `git.removed` | a thin wash over the buffer, in the only three colours a diff gets |
+| `DiffAdd` / `DiffChange` / `DiffDelete` | `git.added_bg` / `git.modified_bg` / `git.removed_bg` | the lawn, the crosswalk and the brick, each measured against every colour of code |
+| `DiffText` / `GitSigns*Inline` | `git.added_word` / `git.modified_word` / `git.removed_word` | the words that changed inside the line, one step stronger |
 | `LspKind*` | `syntax.*` | an icon in the completion menu matches the word in the code |
 | lualine's mode | `ui.cursor` / `diagnostic.ok` / `ui.accent_alt` | normal, insert and visual change hue, not brightness |
 

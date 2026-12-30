@@ -23,26 +23,26 @@ local ui = {
   border = "#373943",
   fg_bright = "#e7ebff",
   fg = "#d3d7eb",
-  fg_dim = "#868999",
-  fg_muted = "#707380",
+  fg_dim = "#9fa2b3",
+  fg_muted = "#878a97",
   cursor = "#f2984a",
   accent = "#f2984a",
-  accent_alt = "#6e92de",
-  link = "#6e92de",
+  accent_alt = "#7a9eea",
+  link = "#7a9eea",
   match = "#f5c66b",
   on_accent = "#0f101a",
 }
 
 local syntax = {
-  keyword = "#6e92de",
-  conditional = "#6e92de",
-  loop = "#6e92de",
+  keyword = "#7a9eea",
+  conditional = "#7a9eea",
+  loop = "#7a9eea",
   operator = "#5dbec4",
   func = "#5dbec4",
   method = "#5dbec4",
   constructor = "#5dbec4",
-  type = "#b094e2",
-  namespace = "#b094e2",
+  type = "#baa0ea",
+  namespace = "#baa0ea",
   macro = "#38b59e",
   parameter = "#38b59e",
   constant = "#f2984a",
@@ -56,16 +56,16 @@ local syntax = {
   variable = "#d3d7eb",
   property = "#d3d7eb",
   field = "#d3d7eb",
-  punctuation = "#868999",
-  comment = "#868999",
-  tag = "#ea5d5d",
-  deprecated = "#707380",
+  punctuation = "#9fa2b3",
+  comment = "#9fa2b3",
+  tag = "#ea7a76",
+  deprecated = "#878a97",
 }
 
 local diag = {
-  error = "#ea5d5d",
+  error = "#ea7a76",
   warn = "#f5c66b",
-  info = "#6e92de",
+  info = "#7a9eea",
   hint = "#5dbec4",
   ok = "#89d093",
 }
@@ -73,23 +73,24 @@ local diag = {
 local git = {
   added = "#89d093",
   modified = "#f5c66b",
-  removed = "#ea5d5d",
+  removed = "#ea7a76",
   renamed = "#f5c66b",
   staged = "#89d093",
-  untracked = "#707380",
-  conflict = "#ea5d5d",
+  untracked = "#878a97",
+  conflict = "#ea7a76",
 }
 
--- A changed line keeps its syntax colours, so a diff needs backgrounds: the git
--- roles poured thinly over the buffer. The changed words inside a line get more.
+-- A changed line keeps its syntax colours, so these sit behind code. They are
+-- palette colours and not mixes made here, because `spn check` measures every
+-- text colour against them.
 local wash = {
-  added = "#212a2e",
-  modified = "#272529",
-  removed = "#2a1e29",
-  added_word = "#2c3c39",
-  modified_word = "#423a31",
-  removed_word = "#40252f",
-  match = "#463e33",
+  added = "#182a1b",
+  modified = "#2e230f",
+  removed = "#341e1c",
+  added_word = "#18391e",
+  modified_word = "#422f05",
+  removed_word = "#4f2625",
+  match = "#422f05",
 }
 
 local groups = {
@@ -468,7 +469,7 @@ local groups = {
   FzfLuaSearch = { link = "CurSearch" },
 
   SnacksPickerMatch = { fg = ui.match, bold = true },
-  SnacksPickerDir = { fg = ui.fg_muted },
+  SnacksPickerDir = { fg = ui.fg_dim },
   SnacksPickerPathHidden = { fg = ui.fg_muted },
   SnacksPickerPathIgnored = { fg = ui.fg_muted },
   SnacksPickerGitStatusIgnored = { fg = ui.fg_muted },
@@ -667,19 +668,19 @@ end
 
 for index, colour in ipairs({
   "#0f101a",
-  "#ea5d5d",
+  "#ea7a76",
   "#89d093",
   "#f5c66b",
-  "#6e92de",
-  "#b094e2",
+  "#7a9eea",
+  "#baa0ea",
   "#5dbec4",
-  "#868999",
-  "#707380",
-  "#ff716f",
+  "#9fa2b3",
+  "#878a97",
+  "#ff8d88",
   "#9ce4a6",
   "#ffdc9c",
-  "#80a5f2",
-  "#c3a7f6",
+  "#8cb1fe",
+  "#cdb3ff",
   "#71d1d7",
   "#e7ebff",
 }) do

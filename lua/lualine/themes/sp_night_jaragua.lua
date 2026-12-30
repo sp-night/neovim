@@ -6,7 +6,7 @@
 -- lualine's "auto" theme finds this file by the name of the colorscheme.
 
 local panel, deep = "#151a17", "#050806"
-local fg, dim, muted = "#d3dad5", "#868b87", "#707471"
+local fg, dim, muted = "#d3dad5", "#9ca19d", "#838784"
 
 -- The mode changes hue, not brightness, so it is legible at the edge of vision.
 local function mode(colour)
@@ -20,8 +20,8 @@ end
 return {
   normal = mode("#f2984a"),
   insert = mode("#79d488"),
-  visual = mode("#6e92de"),
-  replace = mode("#ea5d5d"),
+  visual = mode("#789dea"),
+  replace = mode("#ea7774"),
   command = mode("#f5c66b"),
   terminal = mode("#79d488"),
   inactive = {

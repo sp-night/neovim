@@ -1,6 +1,6 @@
 ---
 spn:
-  version: "1.4.0"
+  version: "1.5.0"
   matrix: [flavor]
   filename: "colors/sp_night_{{ .Flavor }}.lua"
 ---
@@ -86,16 +86,17 @@ local git = {
   conflict = "{{ .R.git.conflict }}",
 }
 
--- A changed line keeps its syntax colours, so a diff needs backgrounds: the git
--- roles poured thinly over the buffer. The changed words inside a line get more.
+-- A changed line keeps its syntax colours, so these sit behind code. They are
+-- palette colours and not mixes made here, because `spn check` measures every
+-- text colour against them.
 local wash = {
-  added = "{{ mix 0.10 .R.ui.bg .R.git.added }}",
-  modified = "{{ mix 0.08 .R.ui.bg .R.git.modified }}",
-  removed = "{{ mix 0.10 .R.ui.bg .R.git.removed }}",
-  added_word = "{{ mix 0.20 .R.ui.bg .R.git.added }}",
-  modified_word = "{{ mix 0.20 .R.ui.bg .R.git.modified }}",
-  removed_word = "{{ mix 0.20 .R.ui.bg .R.git.removed }}",
-  match = "{{ mix 0.22 .R.ui.bg .R.ui.match }}",
+  added = "{{ .R.git.added_bg }}",
+  modified = "{{ .R.git.modified_bg }}",
+  removed = "{{ .R.git.removed_bg }}",
+  added_word = "{{ .R.git.added_word }}",
+  modified_word = "{{ .R.git.modified_word }}",
+  removed_word = "{{ .R.git.removed_word }}",
+  match = "{{ .R.ui.match_bg }}",
 }
 
 local groups = {
@@ -474,7 +475,7 @@ local groups = {
   FzfLuaSearch = { link = "CurSearch" },
 
   SnacksPickerMatch = { fg = ui.match, bold = true },
-  SnacksPickerDir = { fg = ui.fg_muted },
+  SnacksPickerDir = { fg = ui.fg_dim },
   SnacksPickerPathHidden = { fg = ui.fg_muted },
   SnacksPickerPathIgnored = { fg = ui.fg_muted },
   SnacksPickerGitStatusIgnored = { fg = ui.fg_muted },
